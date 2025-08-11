@@ -11,11 +11,11 @@ export default function Dashboard() {
   });
 
   const { data: recentDocuments } = useQuery({
-    queryKey: ["/api/documents", { limit: 5 }],
+    queryKey: ["/api/documents?limit=5"],
   });
 
   const { data: auditLog } = useQuery({
-    queryKey: ["/api/audit-log", { limit: 5 }],
+    queryKey: ["/api/audit-log?limit=5"],
   });
 
   return (
