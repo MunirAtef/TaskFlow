@@ -2,19 +2,42 @@ import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAuth } from "@/hooks/useAuth";
 
+type Statistics = {
+  totalDocuments: number;
+  todayScanned: number;
+  ocrProcessed: number;
+  activeUsers: number;
+};
+
+type Document = {
+  id: string;
+  title: string;
+  mimeType: string;
+  fileSize: number;
+  createdAt: string;
+};
+
+type AuditLogEntry = {
+  id: string;
+  action: string;
+  targetType: string;
+  details: string;
+  createdAt: string;
+};
+
 export default function Dashboard() {
   const { user } = useAuth();
   
-  const { data: stats } = useQuery({
+  const { data: stats } = useQuery<Statistics>({
     queryKey: ["/api/statistics"],
     refetchInterval: 30000, // Refresh every 30 seconds
   });
 
-  const { data: recentDocuments } = useQuery({
+  const { data: recentDocuments } = useQuery<Document[]>({
     queryKey: ["/api/documents?limit=5"],
   });
 
-  const { data: auditLog } = useQuery({
+  const { data: auditLog } = useQuery<AuditLogEntry[]>({
     queryKey: ["/api/audit-log?limit=5"],
   });
 
@@ -100,7 +123,7 @@ export default function Dashboard() {
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-              {auditLog?.map((activity: any, index: number) => (
+              {auditLog?.map((activity, index) => (
                 <div key={index} className="flex items-center space-x-reverse space-x-3">
                   <div className="flex-shrink-0">
                     <div className="h-8 w-8 bg-blue-100 rounded-full flex items-center justify-center">
@@ -131,7 +154,7 @@ export default function Dashboard() {
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-              {recentDocuments?.map((document: any) => (
+              {recentDocuments?.map((document) => (
                 <div key={document.id} className="flex items-center space-x-reverse space-x-3">
                   <div className="flex-shrink-0">
                     <div className="h-10 w-10 bg-red-100 rounded-lg flex items-center justify-center">
