@@ -80,7 +80,7 @@ export default function Search() {
                       <SelectValue placeholder="جميع الأنواع" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="">جميع الأنواع</SelectItem>
+                      <SelectItem value="all-types">جميع الأنواع</SelectItem>
                       <SelectItem value="license">رخصة قيادة</SelectItem>
                       <SelectItem value="id">بطاقة شخصية</SelectItem>
                       <SelectItem value="birth">شهادة ميلاد</SelectItem>
@@ -144,7 +144,7 @@ export default function Search() {
                       <SelectValue placeholder="جميع المجلدات" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="">جميع المجلدات</SelectItem>
+                      <SelectItem value="all-folders">جميع المجلدات</SelectItem>
                       {folders?.map((folder: any) => (
                         <SelectItem key={folder.id} value={folder.id}>{folder.name}</SelectItem>
                       ))}

@@ -99,7 +99,7 @@ export default function UploadDocument() {
     formData.append("source", document.source);
     formData.append("date", document.date);
     formData.append("keywords", document.keywords);
-    formData.append("folderId", document.folder);
+    formData.append("folderId", document.folder === "no-folder" ? "" : document.folder);
     formData.append("enableOCR", ocrSettings.enabled.toString());
     formData.append("ocrLanguage", ocrSettings.primaryLanguage);
     formData.append("ocrQuality", ocrSettings.quality);
@@ -223,7 +223,7 @@ export default function UploadDocument() {
                     <SelectValue placeholder="اختر المجلد" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="">بدون مجلد</SelectItem>
+                    <SelectItem value="no-folder">بدون مجلد</SelectItem>
                     {folders?.map((folder: any) => (
                       <SelectItem key={folder.id} value={folder.id}>{folder.name}</SelectItem>
                     ))}

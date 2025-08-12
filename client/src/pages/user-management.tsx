@@ -79,7 +79,7 @@ export default function UserManagement() {
                   <SelectValue placeholder="جميع الأدوار" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">جميع الأدوار</SelectItem>
+                  <SelectItem value="all">جميع الأدوار</SelectItem>
                   <SelectItem value="admin">مدير النظام</SelectItem>
                   <SelectItem value="user">مستخدم</SelectItem>
                 </SelectContent>
