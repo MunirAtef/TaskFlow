@@ -105,13 +105,18 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getDocuments(userId?: string, limit = 50): Promise<Document[]> {
-    let query = db.select().from(documents);
-    
     if (userId) {
-      query = query.where(eq(documents.createdBy, userId));
+      return await db.select()
+        .from(documents)
+        .where(eq(documents.createdBy, userId))
+        .orderBy(desc(documents.createdAt))
+        .limit(limit);
     }
     
-    return await query.orderBy(desc(documents.createdAt)).limit(limit);
+    return await db.select()
+      .from(documents)
+      .orderBy(desc(documents.createdAt))
+      .limit(limit);
   }
 
   async searchDocuments(searchQuery: {
@@ -124,7 +129,6 @@ export class DatabaseStorage implements IStorage {
     folderId?: string;
     includeOCRText?: boolean;
   }): Promise<Document[]> {
-    let query = db.select().from(documents);
     const conditions = [];
 
     if (searchQuery.textQuery) {
@@ -160,10 +164,15 @@ export class DatabaseStorage implements IStorage {
     }
 
     if (conditions.length > 0) {
-      query = query.where(and(...conditions));
+      return await db.select()
+        .from(documents)
+        .where(and(...conditions))
+        .orderBy(desc(documents.createdAt));
     }
 
-    return await query.orderBy(desc(documents.createdAt));
+    return await db.select()
+      .from(documents)
+      .orderBy(desc(documents.createdAt));
   }
 
   async updateDocument(id: string, updates: Partial<InsertDocument>): Promise<Document> {
@@ -189,13 +198,16 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getFolders(userId?: string): Promise<Folder[]> {
-    let query = db.select().from(folders);
-    
     if (userId) {
-      query = query.where(eq(folders.createdBy, userId));
+      return await db.select()
+        .from(folders)
+        .where(eq(folders.createdBy, userId))
+        .orderBy(folders.name);
     }
     
-    return await query.orderBy(folders.name);
+    return await db.select()
+      .from(folders)
+      .orderBy(folders.name);
   }
 
   async updateFolder(id: string, updates: Partial<InsertFolder>): Promise<Folder> {
